@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090914">
+<title>SMS PAY | پنل پیامک</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090914;--card:#15152a;--card2:#1d1b35;--purple:#8b5cf6;--pink:#d946ef;--txt:#f8f6ff;--muted:#aaa5c1;--line:#ffffff18;--green:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#49217a55,transparent 38%),radial-gradient(ellipse at 5% 75%,#263c8750,transparent 35%),var(--bg);color:var(--txt);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(980px,92%);margin:auto;padding:22px 0 45px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900}.logo{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));font-size:22px;box-shadow:0 8px 25px #9b5cf655}.badge{font-size:11px;color:#dacaff;border:1px solid #a78bfa55;background:#8b5cf622;padding:7px 11px;border-radius:30px}
+.hero{text-align:center;margin:15px auto 25px;max-width:650px}.hero h1{font-size:clamp(27px,5vw,42px);margin:7px 0;background:linear-gradient(90deg,#fff,#c8a9ff,#f0abff);color:transparent;background-clip:text}.hero p{color:var(--muted);font-size:13px;line-height:2;margin:0}
+.card{background:linear-gradient(145deg,#19192fef,#111120f2);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0005;margin-bottom:16px}.card h2{font-size:17px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{margin-bottom:14px}.field.full{grid-column:1/-1}label{display:block;color:#ddd6f4;font-size:12px;font-weight:600;margin:0 0 7px}
+input,textarea{width:100%;border:1px solid #ffffff20;background:#0b0b19;color:white;border-radius:12px;padding:12px 13px;font-size:14px;outline:none}input:focus,textarea:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #8b5cf622}input::placeholder,textarea::placeholder{color:#77728e}textarea{min-height:110px;resize:vertical;line-height:1.9}
+.btn{border:0;width:100%;padding:13px 15px;border-radius:13px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;font-weight:800;font-size:14px;box-shadow:0 9px 22px #8b5cf633}.btn.secondary{background:#ffffff12;border:1px solid var(--line);box-shadow:none}.btn.danger{background:#7f1d1d}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.muted{color:var(--muted);font-size:12px;line-height:1.9}.notice{font-size:12px;line-height:1.9;color:#d9c9f5;background:#8b5cf618;border:1px solid #a78bfa30;padding:12px;border-radius:12px;margin:12px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tab{border:1px solid var(--line);background:#ffffff0b;color:#d8d1e8;padding:9px 13px;border-radius:11px;font-size:12px}.tab.active{background:#8b5cf633;border-color:#a78bfa88;color:#fff}
+.hidden{display:none!important}.status{padding:12px;border-radius:11px;font-size:12px;line-height:1.9;margin-top:12px;display:none}.ok{display:block;background:#16a34a20;border:1px solid #4ade8060;color:#bbf7d0}.err{display:block;background:#ef444420;border:1px solid #f8717160;color:#fecaca}
+.item{border:1px solid var(--line);background:#ffffff08;border-radius:13px;padding:13px;margin:9px 0;font-size:13px;line-height:1.9}.price{font-size:29px;font-weight:900;color:#e4caff}.price small{font-size:12px;color:var(--muted);font-weight:500}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center}.pill{font-size:10px;border-radius:30px;padding:5px 9px;background:#8b5cf622;color:#d9c8ff}.check{display:flex;gap:9px;align-items:flex-start;color:#c5bfd5;font-size:11px;line-height:1.8;margin:12px 0}.check input{width:16px;margin-top:3px;accent-color:var(--purple)}
+footer{text-align:center;color:#77728e;font-size:11px;line-height:2;margin-top:25px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:18px}.wrap{padding-top:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">✉</div><span>SMS <span style="color:#c4a8ff">PAY</span></span></div><span class="badge">نسخه آزمایشی</span></header>
+<section class="hero"><div class="pill">سامانه سفارش پیامک</div><h1>پیامت رو ساده و سریع آماده کن</h1><p>برای استفاده از پنل، ابتدا حساب آزمایشی بساز یا وارد شو.</p></section>
+
+<section id="auth" class="card">
+  <h2 id="authTitle">ورود به حساب کاربری</h2>
+  <div class="tabs"><button class="tab active" id="loginTab" onclick="setAuth('login')">ورود</button><button class="tab" id="registerTab" onclick="setAuth('register')">ثبت‌نام</button></div>
+  <div class="field"><label>شماره موبایل</label><input id="authPhone" inputmode="tel" placeholder="مثلاً 09123456789" maxlength="16"></div>
+  <div id="nameField" class="field hidden"><label>نام نمایشی</label><input id="authName" placeholder="نام شما"></div>
+  <div class="field"><label>رمز عبور آزمایشی</label><input id="authPass" type="password" placeholder="حداقل ۴ نویسه"></div>
+  <button class="btn" onclick="authenticate()">ادامه</button>
+  <div id="authStatus" class="status"></div>
+  <div class="notice">این نسخه فقط برای آزمایش ظاهر سایت است. ورود با شماره و رمز واقعی، پیامک کد تأیید یا ذخیره امن حساب‌ها فعال نیست؛ اطلاعات واقعی وارد نکن. برای تست، هر شماره‌ی ساختگی و رمز دلخواه ۴ نویسه‌ای استفاده کن.</div>
+</section>
+
+<section id="app" class="hidden">
+  <div class="topline"><div><strong id="welcome">سلام!</strong><div class="muted" id="accountPhone"></div></div><button class="tab" onclick="logout()">خروج از حساب</button></div>
+  <div class="tabs">
+    <button class="tab active" data-page="compose" onclick="showPage('compose',this)">ثبت سفارش</button>
+    <button class="tab" data-page="orders" onclick="showPage('orders',this)">سفارش‌های من</button>
+    <button class="tab" data-page="support" onclick="showPage('support',this)">پشتیبانی</button>
+    <button class="tab" data-page="admin" onclick="showPage('admin',this)">مدیریت آزمایشی</button>
+  </div>
+
+  <section id="compose" class="card page">
+    <h2>ساخت سفارش پیامک</h2>
+    <div class="grid">
+      <div class="field"><label>شماره موبایل شما</label><input id="sender" inputmode="tel" placeholder="شماره حساب شما"></div>
+      <div class="field"><label>شماره موبایل گیرنده</label><input id="receiver" inputmode="tel" placeholder="مثلاً 09351234567"></div>
+      <div class="field full"><label>متن پیام</label><textarea id="msg" maxlength="500" placeholder="متن پیام دلخواهت را بنویس..."></textarea><div class="muted"><span id="charCount">۰</span> از ۵۰۰ نویسه</div></div>
+    </div>
+    <label class="check"><input id="consent" type="checkbox"><span>تأیید می‌کنم گیرنده با دریافت پیام موافق است و پیام من مزاحمتی، تهدیدآمیز یا فریبکارانه نیست.</span></label>
+    <button class="btn" onclick="previewOrder()">بررسی و تأیید متن</button>
+    <div id="preview" class="hidden">
+      <div class="item" id="previewText"></div>
+      <div class="topline"><div><div class="muted">مبلغ نمونه سفارش</div><div class="price">۱٬۰۰۰ <small>تومان</small></div></div><span class="pill">پرداخت آزمایشی</span></div>
+      <div class="notice">قبل از پرداخت، شماره گیرنده و متن را بررسی کن. این دکمه فقط پرداخت نمایشی را ثبت می‌کند و پولی جابه‌جا نمی‌شود.</div>
+      <button class="btn" onclick="fakePay()">تأیید و پرداخت آزمایشی</button>
+    </div>
+    <div id="orderStatus" class="status"></div>
+  </section>
+
+  <section id="orders" class="card page hidden"><h2>سفارش‌های من</h2><div id="ordersList" class="muted">هنوز سفارشی ثبت نکرده‌ای.</div></section>
+  <section id="support" class="card page hidden"><h2>تماس با پشتیبانی</h2><p class="muted">اگر درباره حساب یا سفارش آزمایشی سؤالی داری، از راه ارتباطی رسمی پشتیبانی سایت استفاده کن.</p><div class="notice">برای ارتباط با تیم پشتیبانی، اینجا کلیک کن:</div><button class="btn secondary" onclick="alert('اطلاعات تماس پشتیبانی هنوز تنظیم نشده است. در نسخه واقعی، راه ارتباطی رسمی اینجا قرار می‌گیرد.')">تماس با پشتیبانی</button></section>
+  <section id="admin" class="card page hidden"><h2>پنل مدیریت آزمایشی</h2><div class="notice">این صفحه فقط نمایشی است و قفل امنیتی واقعی ندارد. آن را روی سایت عمومی برای مدیریت واقعی استفاده نکن.</div><div class="item">تعداد سفارش‌های ثبت‌شده در همین مرورگر: <strong id="adminCount">۰</strong></div><div id="adminOrders" class="muted">هنوز سفارشی ثبت نشده است.</div></section>
+</section>
+<footer>SMS PAY · نسخه نمایشی<br>پرداخت و ارسال پیامک واقعی غیرفعال است. برای راه‌اندازی واقعی به سرور امن، درگاه پرداخت مجاز و سرویس پیامکی معتبر نیاز است.</footer>
+</div>
+<script>
+let authMode='login', currentUser=null, pending=null;
+let orders=JSON.parse(localStorage.getItem('smspay_demo_orders')||'[]');
+const $=id=>document.getElementById(id);
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+function setStatus(id,msg,type='ok'){const el=$(id);el.textContent=msg;el.className='status '+type}
+function setAuth(mode){authMode=mode;$('authTitle').textContent=mode==='login'?'ورود به حساب کاربری':'ساخت حساب کاربری';$('nameField').classList.toggle('hidden',mode!=='register');$('loginTab').classList.toggle('active',mode==='login');$('registerTab').classList.toggle('active',mode==='register');$('authStatus').style.display='none'}
+function authenticate(){
+ const phone=$('authPhone').value.trim(),pass=$('authPass').value;
+ if(phone.replace(/\D/g,'').length<10||pass.length<4){setStatus('authStatus','شماره و رمز آزمایشی معتبر وارد کن.','err');return}
+ if(authMode==='register'&&!$('authName').value.trim()){setStatus('authStatus','نام نمایشی را وارد کن.','err');return}
+ currentUser={phone,name:$('authName').value.trim()||'کاربر'};
+ $('auth').classList.add('hidden');$('app').classList.remove('hidden');$('welcome').textContent='سلام، '+currentUser.name+'!';$('accountPhone').textContent='شماره حساب: '+phone;$('sender').value=phone;refreshOrders();
+}
+function logout(){currentUser=null;$('app').classList.add('hidden');$('auth').classList.remove('hidden');$('authPass').value='';}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('[data-page]').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(id==='orders'||id==='admin')refreshOrders()}
+$('msg').addEventListener('input',()=> $('charCount').textContent=fa($('msg').value.length));
+function previewOrder(){
+ const sender=$('sender').value.trim(),receiver=$('receiver').value.trim(),msg=$('msg').value.trim();
+ if(sender.replace(/\D/g,'').length<10||receiver.replace(/\D/g,'').length<10||!msg){setStatus('orderStatus','شماره‌ها و متن پیام را کامل و درست وارد کن.','err');return}
+ if(!$('consent').checked){setStatus('orderStatus','برای ادامه باید رضایت گیرنده و مجاز بودن پیام را تأیید کنی.','err');return}
+ pending={sender,receiver,msg};$('previewText').textContent='شماره فرستنده: '+sender+' | گیرنده: '+receiver+' | متن: '+msg;$('preview').classList.remove('hidden');$('orderStatus').style.display='none';
+}
+function fakePay(){
+ if(!pending)return;
+ const order={id:'DEMO-'+Date.now().toString().slice(-6),phone:currentUser.phone,receiver:pending.receiver,msg:pending.msg,amount:1000,status:'پرداخت آزمایشی؛ ارسال نشده',date:new Date().toLocaleString('fa-IR')};
+ orders.unshift(order);localStorage.setItem('smspay_demo_orders',JSON.stringify(orders));pending=null;$('preview').classList.add('hidden');$('msg').value='';$('charCount').textContent='۰';$('consent').checked=false;setStatus('orderStatus','سفارش آزمایشی ثبت شد؛ هیچ پولی دریافت و هیچ پیامکی ارسال نشد.','ok');refreshOrders();
+}
+function refreshOrders(){
+ const mine=orders.filter(o=>currentUser&&o.phone===currentUser.phone);
+ $('ordersList').innerHTML=mine.length?mine.map(o=>`<div class="item"><div class="topline"><strong>${o.id}</strong><span class="pill">${o.status}</span></div>گیرنده: ${safe(o.receiver)}<br>متن: ${safe(o.msg)}<br>مبلغ: ${fa(o.amount)} تومان<br><span class="muted">${o.date}</span></div>`).join(''):'هنوز سفارشی ثبت نکرده‌ای.';
+ $('adminCount').textContent=fa(orders.length);
+ $('adminOrders').innerHTML=orders.length?orders.map(o=>`<div class="item">${o.id} · ${safe(o.phone)} ← ${safe(o.receiver)}<br>${safe(o.status)} · ${fa(o.amount)} تومان</div>`).join(''):'هنوز سفارشی ثبت نشده است.';
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body></html>
